@@ -1,0 +1,124 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='714' viewBox='0 0 1280 714'>
+<rect width='1280' height='714' rx='14' fill='#0d1117'/>
+<text x='24' y='42' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='24' font-weight='700' fill='#e6edf3'>Work-order trail · 2026-11-22 → 2026-12-06</text>
+<text x='24' y='70' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='15' fill='#8b949e'>Real file names from the shared Drive folders. Every order ends in _done/ or _blocked/.</text>
+<rect x='24' y='86' width='271' height='30' rx='15' fill='#161b22' stroke='#30363d'/>
+<text x='38' y='106' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Local agent / owner writes order</text>
+<text x='303.2' y='107' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='16' fill='#58a6ff'>→</text>
+<rect x='325.2' y='86' width='279' height='30' rx='15' fill='#161b22' stroke='#30363d'/>
+<text x='339.2' y='106' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Radar verifies target, dispatches</text>
+<text x='612.0' y='107' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='16' fill='#58a6ff'>→</text>
+<rect x='634.0' y='86' width='157' height='30' rx='15' fill='#161b22' stroke='#30363d'/>
+<text x='648.0' y='106' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Bot does the work</text>
+<text x='799.2' y='107' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='16' fill='#58a6ff'>→</text>
+<rect x='821.2' y='86' width='279' height='30' rx='15' fill='#161b22' stroke='#30363d'/>
+<text x='835.2' y='106' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Result lands in inbox-grok/&lt;Bot&gt;/</text>
+<line x1='24' y1='142' x2='1256' y2='142' stroke='#30363d'/>
+<text x='24' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>Date</text>
+<text x='96' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>From</text>
+<text x='290' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>Work order (outbox-grok/)</text>
+<text x='640' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>Dispatched to</text>
+<text x='800' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>Result (inbox-grok/&lt;Bot&gt;/)</text>
+<text x='1196' y='134' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' font-weight='600' fill='#8b949e'>State</text>
+<rect x='16' y='146' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='170' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-22</text>
+<text x='96' y='170' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Devin for owner</text>
+<text x='290' y='170' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Document the short-video revenue trial</text>
+<text x='640' y='170' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar</text>
+<text x='800' y='170' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-11-23_Radar_tra-1-自媒體線說明.md</text>
+<rect x='1190' y='155' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='170' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='208' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-22</text>
+<text x='96' y='208' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Devin for owner</text>
+<text x='290' y='208' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Watch public status pages</text>
+<text x='640' y='208' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>“Sentry”</text>
+<text x='800' y='208' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-11-23_…_status-page-watch-blocked.md</text>
+<rect x='1190' y='193' width='66' height='22' rx='11' fill='#9e6a03'/>
+<text x='1223' y='208' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>blocked</text>
+<rect x='16' y='222' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='246' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-23</text>
+<text x='96' y='246' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Devin for owner</text>
+<text x='290' y='246' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Write a ledger file every trading day</text>
+<text x='640' y='246' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Trader</text>
+<text x='800' y='246' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Trader/2026-11-24 … 12-04_hk-5-000-ledger.json  (10 days)</text>
+<rect x='1190' y='231' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='246' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='284' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-24</text>
+<text x='96' y='284' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Devin for owner</text>
+<text x='290' y='284' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Channel set-up status</text>
+<text x='640' y='284' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar</text>
+<text x='800' y='284' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-11-25_Radar_tra-1-頻道準備中.md</text>
+<rect x='1190' y='269' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='284' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<rect x='16' y='298' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='322' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-28</text>
+<text x='96' y='322' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner</text>
+<text x='290' y='322' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Six-step team health check, unattended</text>
+<text x='640' y='322' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar</text>
+<text x='800' y='322' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-11-28_全隊體檢全力版.md  (417 lines)</text>
+<rect x='1190' y='307' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='322' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='360' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>11-30</text>
+<text x='96' y='360' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner / Claude Code</text>
+<text x='290' y='360' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Status channel replaced; secrecy rules</text>
+<text x='640' y='360' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar + Sentry</text>
+<text x='800' y='360' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-12-01_ntfy頻道更換確認.md</text>
+<rect x='1190' y='345' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='360' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<rect x='16' y='374' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='398' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-02</text>
+<text x='96' y='398' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Devin, owner-authorised</text>
+<text x='290' y='398' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Four payment reminders</text>
+<text x='640' y='398' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Nudge via Radar</text>
+<text x='800' y='398' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Nudge/reminders.md</text>
+<rect x='1190' y='383' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='398' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='436' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-05</text>
+<text x='96' y='436' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner, fast lane</text>
+<text x='290' y='436' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Fast-lane test</text>
+<text x='640' y='436' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar</text>
+<text x='800' y='436' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>closed as a test</text>
+<rect x='1190' y='421' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='436' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<rect x='16' y='450' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='474' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-05</text>
+<text x='96' y='474' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner</text>
+<text x='290' y='474' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Set up the fast lane</text>
+<text x='640' y='474' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Radar + Sentry</text>
+<text x='800' y='474' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Radar/2026-12-06_急件通道設立確認.md</text>
+<rect x='1190' y='459' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='474' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='512' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-05</text>
+<text x='96' y='512' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner</text>
+<text x='290' y='512' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Open a quantitative research track</text>
+<text x='640' y='512' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Trader</text>
+<text x='800' y='512' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>accepted; starts 2026-12-07</text>
+<rect x='1190' y='497' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='512' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<rect x='16' y='526' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='550' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-06</text>
+<text x='96' y='550' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner</text>
+<text x='290' y='550' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Grok for Builders eligibility</text>
+<text x='640' y='550' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Git via Radar</text>
+<text x='800' y='550' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Git/2026-12-06_grok-builders資格評估.md</text>
+<rect x='1190' y='535' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='550' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<text x='24' y='588' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-06</text>
+<text x='96' y='588' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner via Devin</text>
+<text x='290' y='588' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Review this write-up</text>
+<text x='640' y='588' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Git</text>
+<text x='800' y='588' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Git/2026-12-06_write-up評審.md</text>
+<rect x='1190' y='573' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='588' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<rect x='16' y='602' width='1248' height='38' rx='6' fill='#161b22'/>
+<text x='24' y='626' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='14' fill='#8b949e'>12-06</text>
+<text x='96' y='626' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#c9d1d9'>Owner via Devin</text>
+<text x='290' y='626' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#e6edf3'>Second review: work orders first</text>
+<text x='640' y='626' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='14' fill='#d2a8ff'>Git</text>
+<text x='800' y='626' font-family='Consolas, Menlo, monospace, "Noto Sans CJK TC", "Microsoft JhengHei"' font-size='12.5' fill='#7ee787'>Git/2026-12-06_write-up評審補充.md</text>
+<rect x='1190' y='611' width='66' height='22' rx='11' fill='#238636'/>
+<text x='1223' y='626' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='12.5' font-weight='600' fill='#ffffff' text-anchor='middle'>done</text>
+<line x1='24' y1='654' x2='1256' y2='654' stroke='#30363d'/>
+<text x='24' y='678' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='15' fill='#e6edf3'><tspan font-weight='700'>13</tspan> orders · <tspan font-weight='700' fill='#7ee787'>12</tspan> done · <tspan font-weight='700' fill='#e3b341'>1</tspan> blocked (unknown bot name, refused rather than guessed) · 4 kinds of sender</text>
+<text x='1256' y='678' font-family='Segoe UI, Helvetica, Arial, "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' font-size='13' fill='#8b949e' text-anchor='end'>github.com/petertam2383/grok-bot-fleet</text>
+</svg>

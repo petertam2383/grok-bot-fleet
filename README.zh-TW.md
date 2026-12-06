@@ -8,7 +8,7 @@
 - **出錯時寧願停下。** 有張單寫了一個不存在的 bot 名，Radar 拒絕猜測，寫明原因把單擋下。
 - **工具公開。** 本機橋接工具（relay、狀態推送、急件通道、換頻道）在 [`tools/`](tools)，MIT 授權。相關公開作品：[cve-monitor](https://github.com/petertam2383/cve-monitor) · [model-bench](https://github.com/petertam2383/model-bench) · [grokbot-dash fork](https://github.com/petertam2383/grokbot-dash)。
 
-<!-- 截圖：outbox 工作單 → _done/ → inbox-grok/<Bot>/ 的結果(已遮頻道名與 Drive ID) -->
+![工作單軌跡:13 張真實工作單由 outbox 到結果,12 張完成、1 張擋下](docs/img/work-order-trail.svg)
 
 ## 工作單
 

@@ -8,7 +8,7 @@
 - **Fails closed.** When an order named a bot that did not exist, Radar refused to guess and blocked it with a written reason.
 - **Open tools.** The local bridge (relay, status pusher, fast lane, channel rotation) is in [`tools/`](tools), MIT. Related public work: [cve-monitor](https://github.com/petertam2383/cve-monitor) · [model-bench](https://github.com/petertam2383/model-bench) · [grokbot-dash fork](https://github.com/petertam2383/grokbot-dash).
 
-<!-- Screenshot: outbox order → _done/ → result in inbox-grok/<Bot>/ (channel line and Drive IDs cropped) -->
+![Work-order trail: 13 real orders from outbox to result, 12 done, 1 blocked](docs/img/work-order-trail.svg)
 
 ## Work orders
 
