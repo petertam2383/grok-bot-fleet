@@ -4,19 +4,33 @@
 
 A team of 13 Grok Bots run by one person. A coordinator bot (Radar) dispatches work, the other bots each own one job (security intel, paper trading, content, monitoring, reminders), and the human only steps in for exceptions. It has run daily since November 2026.
 
-This repository documents how the team is organised, how bots hand work to each other and to the local machine, the safety rules that keep it from doing damage, and the incidents that shaped those rules. It also contains the small local tools that connect a Windows PC to the bots.
+The backbone is a **work-order workflow**: local coding agents (Devin, Claude Code) and the owner write requests as Markdown files, Radar dispatches them to the right bot, and results come back to a folder the next local agent reads. Twelve orders so far, from four different senders, all on the same trail.
+
+This repository documents that workflow, how the team is organised, the safety rules that keep it from doing damage, and the incidents that shaped those rules. It also contains the small local tools that connect a Windows PC to the bots.
 
 > The bots run on xAI's cloud computer and cannot see the local machine. Everything here exists to bridge that gap safely.
 
 ## Contents
 
+- [Work orders](#work-orders)
 - [The team](#the-team)
 - [How it works](#how-it-works)
 - [Safety design](#safety-design)
 - [What went wrong, and what changed](#what-went-wrong-and-what-changed)
 - [Local tools](#local-tools)
 - [Lessons](#lessons)
-- Detail: [architecture](docs/architecture.md) · [incidents](docs/incidents.md) · [role prompts](prompts/roles.md)
+- Detail: [work orders](docs/work-orders.md) · [architecture](docs/architecture.md) · [incidents](docs/incidents.md) · [role prompts](prompts/roles.md)
+
+## Work orders
+
+The bots and the local agents share no screen, disk or chat. They share a folder of work orders.
+
+1. Any local agent or the owner writes `outbox-grok/YYYY-MM-DD_<Bot>_<topic>.md` from a [template](templates/request-template.zh-TW.md): target bot, priority, sender, task, output, and background with the real content pasted in.
+2. Radar patrols twice a day (or at once on a nudge), verifies the target bot exists, and hands the order over by name.
+3. The bot saves its result to `inbox-grok/<Bot>/`; the order moves to `_done/`, or to `_blocked/` with a written reason.
+4. `_relay.py` lists new results for whichever local agent works next, so a Claude Code session can pick up what a Devin session asked for.
+
+Orders carry their own permission limits ("do not submit", "do not publish", "do not change the pre-registered rules"). They can also run long: one asked Radar for a six-step health check with no questions mid-way and a single report at the end, and got 417 lines back the same evening. When an order named a bot that did not exist, Radar refused to guess and blocked it. Full record and patterns: [docs/work-orders.md](docs/work-orders.md).
 
 ## The team
 
@@ -90,7 +104,8 @@ Short versions. Full write-ups with root cause and fix are in [docs/incidents.md
 4. **Independent recheck of the trading signal.** The 50-day average was recomputed from a second pull and cross-checked against another public source: zero difference, no look-ahead.
 5. **A handover that only happened in chat.** The collector's first scheduled run gathered 50 new items and "handed them over" in conversation, but never wrote the file to Drive, and the analyst waited to be asked. Both rules were tightened: a handover counts only when the file is in the folder.
 6. **The channel name leaked in a screenshot.** A rotation tool now generates a new topic, keeps a rollback copy, and puts the hand-over message for Sentry on the clipboard without ever printing the name.
-7. **A false alarm at 2 a.m.** Both coding agents went silent at once because the PC was shut down. Sentry now treats simultaneous silence as "probably powered off" rather than "pusher broken".
+7. **The coordinator refused to guess.** An order targeted a bot name that did not exist yet (the monitor still had its old name). Radar blocked it with a reason instead of routing it to the bot with similar duties.
+8. **A false alarm at 2 a.m.** Both coding agents went silent at once because the PC was shut down. Sentry now treats simultaneous silence as "probably powered off" rather than "pusher broken".
 
 ## Local tools
 

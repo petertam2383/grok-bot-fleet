@@ -63,3 +63,11 @@ The 50-day averages for five days were recomputed from a fresh pull using only c
 **Seen.** A widely shared post offered a paste-in prompt that builds a six-role trading desk (scout, analyst, skeptic, risk, executor, logger).
 
 **Handling.** The coordinator and Trader read it as data only. The text was archived and reviewed for external URLs, wallet addresses, data-exfiltration requests, permission grabs and instructions to ignore existing rules. Rating: suspicious. The role-separation idea (the agent that finds a trade never approves it) was kept as a design note; nothing was pasted into any bot.
+
+## 9. An order for a bot that did not exist (2026-11-22)
+
+**Seen.** A work order targeted "Sentry". The monitoring bot was still called 千里眼 at the time.
+
+**Handling.** Radar checked its list of reachable bots, found no Sentry, and would not treat a bot with similar duties as the same one. It blocked the order and wrote the reason, the list of bots it could reach, and what it needed (the correct name or a link). No schedule was created.
+
+**Outcome.** When the bot was renamed Sentry on 11-28, the order was already out of date (monitoring had moved to the status channel) and was closed. Rule kept: unknown targets are never dispatched.
