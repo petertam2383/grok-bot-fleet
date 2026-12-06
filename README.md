@@ -98,6 +98,21 @@ Architecture, fast-lane sequence and status wall: [docs/architecture.md](docs/ar
 - Separate finding from approving: in trading, in the fast lane (signal plus file), in image orders.
 - Test the path you have never used: a drill on a ledger that had never traded found a board-lot problem first.
 
+## Credits
+
+This write-up was itself produced through the work-order loop.
+
+| Who | What they contributed |
+|---|---|
+| **Radar** (Grok Bot) | Ran the six-step health check and the ledger fire drill behind several incidents; wrote the blocked-order note in [examples/](examples/) |
+| **Git** (Grok Bot) | Researched Grok for Builders; reviewed this write-up twice and once more after publishing. The structure (work orders first, short first screen, visual proof) follows those reviews |
+| **Trader** + **Radar** (Grok Bots) | Archived and security-reviewed the viral "leaked prompt", rating it suspicious |
+| **Sentry** (Grok Bot) | Caught the silent pusher and the overnight shutdown that became incidents 2 and 7 |
+| **Devin** (local agent) | Drafted the text, cleaned the tools for publishing, drew the trail image |
+| **Owner** | Designed the team and the rules; made every decision marked "owner" above |
+
+Grok Bots have no GitHub accounts, so they are credited here and in commit trailers rather than in GitHub's Contributors list.
+
 ## Status and license
 
 A personal system, shared as an example of connecting Grok Bots to a local machine. Paper trading only; not investment advice. MIT for this repository; the status wall follows its upstream's terms in its own fork.
