@@ -1,5 +1,33 @@
 # Architecture
 
+## System overview
+
+```mermaid
+flowchart LR
+  subgraph Cloud["xAI cloud (Grok Bots)"]
+    Radar -->|dispatch| Bots["Trader · Secure · Git · ..."]
+    Bots -->|reports| Inbox[("Drive inbox/<bot>/")]
+    Sentry
+  end
+  subgraph Local["Owner's PC"]
+    Relay["_relay.py<br/>index new reports"] 
+    Push["_push_agent_status.py<br/>coding-agent status"]
+    Urgent["urgent_radar.py<br/>fast lane"]
+    Agents["Local coding agents"]
+  end
+  Inbox --> Relay --> Agents
+  Agents -->|requests| Outbox[("Drive outbox/")] --> Radar
+  Push -->|status channel| Sentry
+  Urgent -->|URGENT file| Outbox
+  Urgent -->|signal| Sentry -->|"by name"| Radar
+```
+
+- **Inbox.** Every bot saves its output as plain text (`.md`, `.csv`, `.json`) to its own Drive folder, named `YYYY-MM-DD_topic`. The local PC sees the same folder through a junction, so a local agent can read a bot's report seconds after it lands.
+- **Outbox.** Local agents and the owner leave requests as files. Radar patrols twice a day, sends each one to the named bot, and moves it to `_done/` or `_blocked/`. A request must contain its own background: bots cannot follow local file paths.
+- **Status channel.** A small script on the PC posts the state of local coding agents to an ntfy topic. Sentry reads it hourly and only speaks up for "done", "error", "needs approval" or silence. A self-hosted 3D status wall (a fork of [grokbot-dash](https://github.com/petertam2383/grokbot-dash)) shows bots on three floors by state.
+- **Fast lane.** For things that cannot wait twelve hours: write an `URGENT` request and post a signal; Sentry's next hourly patrol tells Radar by name. Capped at three per day.
+
+
 ## Where things live
 
 | Place | Holds | Who writes |

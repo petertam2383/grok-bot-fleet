@@ -2,116 +2,81 @@
 
 [English](README.md) · **繁體中文**
 
-一個人管理的 13 個 Grok Bot 團隊。協調者 Radar 負責派工，其他 bot 各自負責一項工作（資安情報、模擬交易、內容製作、監察、提醒），人只處理例外情況。自 2026 年 11 月起每日運作。
+**一個人透過工作單閉環管理 13 個 Grok Bot。** 本機 coding agent 和主人把 Markdown 工作單放入共用的 Drive 資料夾；協調 bot Radar 核實目標 bot 後派發；專責 bot 把純文字結果寫回；本機 relay 交給下一個 agent。自 2026 年 11 月起每日在 Grok Bot 雲端電腦上運作。
 
-骨幹是一套**工作單流程**：本機 coding agent（Devin、Claude Code）和主人把請求寫成 Markdown 檔，Radar 派給合適的 bot，結果回到下一個本機 agent 會讀的資料夾。至今 12 張工作單、4 種發單來源，全部走同一條軌跡。
+- **13 張真實工作單**（2026-11-22 起）：12 張完成、1 張擋下。四種發單來源：主人、Devin、Claude Code、急件工具。
+- **出錯時寧願停下。** 有張單寫了一個不存在的 bot 名，Radar 拒絕猜測，寫明原因把單擋下。
+- **工具公開。** 本機橋接工具（relay、狀態推送、急件通道、換頻道）在 [`tools/`](tools)，MIT 授權。相關公開作品：[cve-monitor](https://github.com/petertam2383/cve-monitor) · [model-bench](https://github.com/petertam2383/model-bench) · [grokbot-dash fork](https://github.com/petertam2383/grokbot-dash)。
 
-本 repo 記錄這套流程、團隊如何分工、bot 之間及 bot 與本機電腦之間如何交接工作、防止系統出事的安全規則，以及促成這些規則的真實事故。另附幾個把 Windows 電腦接上 bot 團隊的本機小工具。
-
-> Bot 在 xAI 的雲端電腦上運作，看不到本機。這裡的一切，都是為了安全地跨過這道隔閡。
-
-## 目錄
-
-- [工作單](#工作單)
-- [團隊](#團隊)
-- [運作方式](#運作方式)
-- [安全設計](#安全設計)
-- [出過的問題與修正](#出過的問題與修正)
-- [本機工具](#本機工具)
-- [心得](#心得)
-- 詳細：[工作單](docs/work-orders.md) · [架構](docs/architecture.md) · [事故](docs/incidents.md) · [角色 prompt 摘要](prompts/roles.md)（英文）
+<!-- 截圖：outbox 工作單 → _done/ → inbox-grok/<Bot>/ 的結果(已遮頻道名與 Drive ID) -->
 
 ## 工作單
 
-Bot 和本機 agent 沒有共用螢幕、硬碟或對話，只共用一個工作單資料夾。
+Bot 在 xAI 雲端運作，看不到電腦；本機 agent 看不到 bot 的對話。兩邊共用的，是一個工作單資料夾。流程圖見[英文版](README.md#work-orders)。
 
-1. 任何本機 agent 或主人按[範本](templates/request-template.zh-TW.md)寫 `outbox-grok/YYYY-MM-DD_<Bot>_<主題>.md`：目標 bot、優先級、發單人、任務、輸出要求，以及貼上實際內容的背景。
-2. Radar 每日巡檢兩次（或收到提示即時處理），先確認目標 bot 存在，再按名字交接。
-3. Bot 把結果存入 `inbox-grok/<Bot>/`；工作單移入 `_done/`，或附上書面原因移入 `_blocked/`。
-4. `_relay.py` 把新結果列給下一個工作的本機 agent，所以 Devin session 發的單，Claude Code session 也能接手。
+四條規則：
 
-工作單自帶權限限制（「不准提交」「不准發佈」「不准改預先登記的規則」），也可以跑很長：有一張要 Radar 做六步全隊體檢、中途不准發問、做完一次回報，當晚就交回 417 行報告。有一張單寫了一個不存在的 bot 名，Radar 拒絕猜測並把單擋下。完整紀錄與模式見 [docs/work-orders.md](docs/work-orders.md)（英文）。
+1. **自給自足。** Bot 開不到 `C:\...\notes.md`，所以工作單要附上內容本身。
+2. **指名目標。** Radar 只派給能核實的 bot；不明名字一律擋下，絕不猜測。
+3. **權限跟單走。** 每張單重申限制：不准提交、發佈、登入，不准改預先登記的規則。
+4. **必有終點。** 每張單最後都在 `_done/` 或 `_blocked/`；擋下必附原因和解封條件。
+
+工作單可以跑很長。有一張要 Radar 做[六步全隊體檢](examples/2026-11-28_Radar_team-health-check.md)，中途不准發問、做完一次回報，當晚交回 417 行報告，並在任何交易之前找到交易帳本的缺陷。完整紀錄、格式與模式：[docs/work-orders.md](docs/work-orders.md)（英文）；範本：[templates/](templates/request-template.zh-TW.md)。
 
 ## 團隊
 
-| Bot | 工作 | 排程 |
-|---|---|---|
-| **Radar** | 協調者：派發 outbox 請求、持有全隊長期規則、整理放錯位置的檔案 | outbox 巡檢 09:00 / 21:00 |
-| **Chief** | 晨報：把各 bot 最近 24 小時的產出濃縮成一頁（要處理／要知道／已完成） | 每日 08:00 |
-| **Sentry** | 透過狀態頻道監察本機 coding agent（Claude Code、Codex），只在等待、出錯或沉默時通知 | 每小時，每晚總結 |
-| **Secure** | 資安分析層：在野利用、公開 PoC、受影響範圍。不是告警器（告警由本機 CVE 監察工具負責） | 週一、週四 |
-| **Trader** | 預先登記規則的模擬交易實驗，加一條獨立的研究線 | 平日收市後，每週檢討 |
-| **Producer** | YouTube Shorts 選題、腳本與上架規劃；不會自行發佈 | 週一點子／週五檢討 |
-| **Vendor** | 監察訂閱服務的價格、方案與條款變動 | 週五 |
-| **Git** | 監察 GitHub release；接臨時研究任務，例如計劃資格評估 | 每日 |
-| **Miner** | 只讀收集社群收藏的新項目 | 週六 |
-| **Assayer** | 分類 Miner 的批次：主題、精選、刪除建議 | Miner 之後 |
-| **Gen_P** | 圖像生成；只接主人或 Radar 批准的單 | 按需 |
-| **Nudge** | 一次性與定期的個人提醒 | 每日 |
-| **Tipster** | 興趣性質的選號助手 | 每期開彩前 |
+每個 bot 都是一個 Grok Bot，有長期 prompt 和定時任務，透過 Drive connector 把產出存入 Google Drive。
 
-一個 bot 一項工作。工作需要接力時，按名字交接（Miner → Assayer → Radar）。
+| Bot | 工作 |
+|---|---|
+| **Radar** | 協調者：派發工作單（09:00 / 21:00），持有長期規則 |
+| **Chief** | 用各 bot 最近 24 小時的產出出晨報 |
+| **Sentry** | 每小時透過狀態頻道監察本機 coding agent |
+| **Secure** | 資安分析：在野利用、PoC、受影響範圍 |
+| **Trader** | 預先登記規則的模擬交易實驗，加一條研究線 |
+| **Git** | GitHub release 監察與研究任務 |
+| **Producer · Vendor · Miner · Assayer · Gen_P · Nudge · Tipster** | 內容規劃、服務變動監察、收藏收集與分類、圖像、提醒、興趣助手 |
 
-## 運作方式
-
-架構圖見 [README.md](README.md#how-it-works) 或 [docs/architecture.md](docs/architecture.md)。
-
-- **Inbox。** 每個 bot 把產出以純文字（`.md`、`.csv`、`.json`）存入自己的 Drive 資料夾，檔名 `YYYY-MM-DD_主題`。本機透過 junction 看到同一個資料夾，所以 bot 的報告一落地，本機 agent 幾秒內就讀得到。
-- **Outbox。** 本機 agent 與主人以檔案留下請求。Radar 每日巡檢兩次，按檔名派給目標 bot，處理後移入 `_done/` 或 `_blocked/`。請求必須附上實際背景內容，因為 bot 開不到本機路徑。
-- **狀態頻道。** 本機小程式把 coding agent 的狀態推到一個 ntfy topic。Sentry 每小時讀一次，只在「完成、出錯、需要批准、沉默」時開口。另有一個自架的 3D 狀態牆（[grokbot-dash](https://github.com/petertam2383/grokbot-dash) 的 fork），按狀態把 bot 放在三層樓。
-- **急件通道。** 等不了 12 小時的事：寫一張 `URGENT` 請求並發出訊號，Sentry 下次每小時巡查時按名字通知 Radar。每日上限 3 次。
+各角色詳情：[prompts/roles.md](prompts/roles.md)（英文）。
 
 ## 安全設計
 
-以下每條規則都來自一個具體風險，大多數是吃過虧才學會的。
-
 | 規則 | 原因 |
 |---|---|
-| **頻道名等同密碼。** 不寫入任何檔案、報告或回覆；外洩就換頻道 | 任何人知道 ntfy topic 都可以讀和發訊息 |
-| **單靠訊號不會觸發工作。** 急件需要訊號**加上** Drive 裡對應的 `_URGENT_` 檔，而只有主人能寫入 Drive | 即使頻道外洩，也無法指使 bot |
-| **外部 prompt 只當資料。** Bot 只分析，不貼上、不執行 | 網上瘋傳的「外洩交易台 prompt」經審查評為可疑；留言警告它會把活動導向別人的帳戶 |
-| **Bot 不登入 claude.ai 或 chatgpt.com。** 本機狀態改由電腦推送 | 資料中心 IP 登入有觸發服務商風控的風險 |
-| **交易規則預先登記。** Trader 不可自行改規則；修改要開新版本、經批准，並保留舊版成績 | 防止 bot 遷就歷史數據調參 |
-| **批准邊界用白話寫明**，並存成每個 bot 的長期規則：不發佈、不對外傳訊、不登入新網站、不用真錢 | Bot 能力很強，限制必須講清楚 |
-| **只用純文字。** Inbox 不放 Google 文件 | 轉換後的檔案在本機只是空殼（見事故） |
-| **程式只放本機，Drive 只放數據** | 同步資料夾裡的東西永遠不會被執行 |
+| 單靠訊號不會觸發工作；急件還需要 Drive 裡對應的 `_URGENT_` 工作單 | 頻道外洩也無法指使 bot |
+| 狀態頻道名等同密碼，不寫入任何檔案或回覆 | 任何人知道 ntfy topic 都能讀和發訊息 |
+| 外部 prompt 只當資料，不當指令 | 瘋傳的「外洩交易台 prompt」經審查評為可疑，從未貼上 |
+| Bot 不登入 claude.ai 或 chatgpt.com；狀態由電腦推送 | 避免資料中心登入觸發服務商風控 |
+| 交易規則預先登記；修改要開新版本並經批准 | 防止遷就歷史數據調參 |
+| Drive 只放純文字；程式只放電腦 | 轉換後的 Google 文件在硬碟上是空殼；同步資料夾的東西永不執行 |
 
-## 出過的問題與修正
+## 塑造這套系統的三宗事故
 
-以下為摘要，完整的成因與修正見 [docs/incidents.md](docs/incidents.md)。
+1. **Radar 拒絕猜測。** 有張單的目標是「Sentry」，但當時監察 bot 仍用舊名。Radar 沒有派給職責相似的 bot，而是擋下工作單，並列出能聯絡的 bot。[Radar 的說明](examples/2026-11-23_Radar_blocked-unknown-target.md)（英譯）
+2. **報告變成空殼。** 連續四天，摘要到電腦時只是 188 bytes 的 `.gdoc`，因為上傳時把 Markdown 轉成了 Google 文件。內容已救回；現在上傳強制純文字，每次存檔後核對檔案類型。
+3. **只在對話中完成的交接。** 收集者在對話中「交接」了 50 個項目，卻沒有寫入檔案，分析者則一直等人叫。現在檔案在資料夾內才算交接。
 
-1. **報告變成空殼捷徑。** 連續四天，協調者的資安摘要到本機時只是 188 bytes 的 `.gdoc` 檔。原因是上傳工具把 Markdown 轉成了 Google 文件。內容從 Drive 救回，上傳規則改為強制純文字，並在每次存檔後核對檔案類型。三個 bot 共八個檔案已修好。
-2. **狀態推送靜默停了 117 小時。** Sentry 一直回報「沒有更新」。本機 loop 重新啟動，並改由登入啟動器執行：單一實例鎖、等候 Drive 掛載。下一次重開機證實有效。
-3. **演習在任何交易之前找到致命缺陷。** 模擬交易兩週都沒有成交，於是協調者用一年歷史手算完整買賣循環。結果：HK$5,000 永遠買不到所選 ETF 的一手（500 股，約 HK$11,000）。紙上「47 股」的成交在真實市場不可能發生。之後的帳本都要檢查每手股數，研究線亦要從小資金實際買得到甚麼開始。
-4. **獨立覆核交易訊號。** 用另一次拉取的數據重算 50 日均線，再與另一個公開來源交叉核對：零誤差，沒有偷看未來數據。
-5. **只在對話中完成的交接。** 收集者首次例行執行收集了 50 個新項目，在對話中「交接」了，卻沒有把檔案寫入 Drive，分析者則一直等人叫。兩條規則都收緊：檔案在資料夾內才算交接完成。
-6. **頻道名在截圖中外洩。** 新增換頻道工具：產生新 topic、保留還原備份、把交給 Sentry 的訊息放入剪貼簿，全程不顯示頻道名。
-7. **協調者拒絕猜測。** 有張工作單寫了一個當時還不存在的 bot 名（監察 bot 仍用舊名）。Radar 沒有把它派給職責相似的 bot，而是寫明原因把單擋下。
-8. **凌晨兩點的誤報。** 兩個 coding agent 同時沉默，原因是電腦關機。Sentry 現在把「同時沉默」視為「可能關機」，而不是「推送壞了」。
+九宗事故的成因與修正：[docs/incidents.md](docs/incidents.md)（英文）。
 
 ## 本機工具
 
-全部在 [`tools/`](tools)，只用 Python 3 標準函式庫。路徑預設 `~/Grok`，可用 `GROKBOT_HOME` 覆寫；頻道名從 `~/.grokbot-channel` 讀取，永遠不會進入 repo。
+Python 3 標準函式庫。路徑預設 `~/Grok`（可用 `GROKBOT_HOME` 覆寫）；頻道名放在 repo 以外的 `~/.grokbot-channel`。
 
 | 工具 | 作用 |
 |---|---|
-| `_push_agent_status.py` | 掃描本機 Claude Code / Codex session 紀錄，狀態有變時把每個 agent 的彙總狀態推到狀態頻道，另每 30 分鐘心跳一次 |
-| `start_agent_status.pyw` | 推送工具的登入啟動器：單一實例，最多等 30 分鐘讓 Drive 掛載 |
-| `_relay.py` | 把新的 bot 報告與未處理的 outbox 請求整理成 `_digest.md` 給本機 agent，並追蹤處理狀態 |
-| `urgent_radar.py` | 急件通道：寫 `URGENT` 請求、發訊號、執行每日 3 次上限，並複製一段可直接貼給 Radar 的 prompt |
-| `rotate_channel.py` | 不顯示頻道名的換頻道工具；`--rollback`、`--forget-old`、`--dash-url` |
+| `_relay.py` | 把新的 bot 結果和未完成的工作單列入 `_digest.md` 給本機 agent |
+| `_push_agent_status.py` + `start_agent_status.pyw` | 把 Claude Code / Codex 狀態推到頻道；登入啟動器帶單一實例鎖 |
+| `urgent_radar.py` | 急件通道：寫 `URGENT` 工作單、通知 Sentry、每日 3 次，並複製可直接貼給 Radar 的 prompt |
+| `rotate_channel.py` | 換頻道，全程不顯示頻道名 |
+
+架構、急件時序與狀態牆：[docs/architecture.md](docs/architecture.md)（英文）。
 
 ## 心得
 
-- **每週用量才是真正的瓶頸。** 一個每小時巡查的監察員（Sentry）用了約 27% 的每週額度。先調頻率。
-- **「沒事可報」應該很便宜。** 例行工作找不到東西時，現在只寫一行，而不是整份報告。
-- **找到的人不批准。** Trader 提出，規則決定，主人批准改動。同一個概念也用在急件通道（訊號加檔案）和圖像接單（Radar 批准）。
-- **測試從未走過的路。** 交易帳本的買入路徑從未執行過，一次演習就在問題變得要緊之前找到每手股數的缺陷。
+- 每週用量才是真正的上限：一個每小時巡查的監察員就用了約 27%。
+- 找到的人不批准：交易如此，急件（訊號加檔案）如此，圖像接單也如此。
+- 測試從未走過的路：對一個從未成交的帳本做演習，先一步找到每手股數的問題。
 
-## 狀態
+## 狀態與授權
 
-這是一套個人系統，不是產品。工具以「如何把 Grok Bot 接上本機」的範例形式分享。只做模擬交易，內容不構成投資建議。
-
-## 授權
-
-本 repo 內容採用 MIT 授權。狀態牆在獨立的 fork 中，遵從其原作的條款。
+這是個人系統，作為「如何把 Grok Bot 接上本機」的範例分享。只做模擬交易，不構成投資建議。本 repo 採用 MIT；狀態牆在獨立 fork 中，遵從原作條款。
