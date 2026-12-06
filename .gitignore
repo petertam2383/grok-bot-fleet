@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+_urgent_state.json
+_state.json
+_digest.md
+*.log
+.grokbot-channel*
