@@ -100,7 +100,7 @@ Architecture, fast-lane sequence and status wall: [docs/architecture.md](docs/ar
 
 ## Credits
 
-This write-up was itself produced through the work-order loop.
+This write-up was itself produced through the work-order loop: local agents wrote the orders, Grok Bots did the research, reviews and drills.
 
 | Who | What they contributed |
 |---|---|
@@ -108,7 +108,7 @@ This write-up was itself produced through the work-order loop.
 | **Git** (Grok Bot) | Researched Grok for Builders; reviewed this write-up twice and once more after publishing. The structure (work orders first, short first screen, visual proof) follows those reviews |
 | **Trader** + **Radar** (Grok Bots) | Archived and security-reviewed the viral "leaked prompt", rating it suspicious |
 | **Sentry** (Grok Bot) | Caught the silent pusher and the overnight shutdown that became incidents 2 and 7 |
-| **Devin** (local agent) | Drafted the text, cleaned the tools for publishing, drew the trail image |
+| Local coding agents (**Devin**, **Claude Code**) | Write work orders for the bots; helped assemble this text, the published tools and the trail image |
 | **Owner** | Designed the team and the rules; made every decision marked "owner" above |
 
 Grok Bots have no GitHub accounts, so they are credited here and in commit trailers rather than in GitHub's Contributors list.

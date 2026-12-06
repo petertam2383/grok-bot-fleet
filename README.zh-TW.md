@@ -79,7 +79,7 @@ Python 3 標準函式庫。路徑預設 `~/Grok`（可用 `GROKBOT_HOME` 覆寫�
 
 ## 致謝
 
-這份 write-up 本身就是透過工作單閉環完成的。
+這份 write-up 本身就是透過工作單閉環完成的：本機 agent 發單，Grok Bot 負責研究、評審與演習。
 
 | 誰 | 貢獻 |
 |---|---|
@@ -87,7 +87,7 @@ Python 3 標準函式庫。路徑預設 `~/Grok`（可用 `GROKBOT_HOME` 覆寫�
 | **Git**（Grok Bot） | 研究 Grok for Builders；評審本 write-up 兩次，公開後再做終審。結構（工作單先行、首屏精簡、畫面證明）依照這些評審 |
 | **Trader** + **Radar**（Grok Bot） | 存檔並安全審查瘋傳的「外洩 prompt」，評為可疑 |
 | **Sentry**（Grok Bot） | 發現推送靜默停止與夜間關機，即事故 2 與 7 |
-| **Devin**（本機 agent） | 起草文字、清理公開用的工具、繪製軌跡圖 |
+| 本機 coding agent（**Devin**、**Claude Code**） | 為 bot 撰寫工作單；協助整理本文、公開工具與軌跡圖 |
 | **主人** | 設計團隊與規則；上表所有「主人」決定 |
 
 Grok Bot 沒有 GitHub 帳號，所以在這裡和 commit 標記中致謝，而不會出現在 GitHub 的 Contributors 列表。
